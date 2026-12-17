@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Release ledger 731 · RDU</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="ledger.css">
+  <script defer src="ledger.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mast"><b>RDU / SHIPPING RECORDS</b><span>Folio 731</span></div>
+      <h1>Release ledger</h1>
+      <p class="request">Recover the final release flag for the molasses shipment on transfer <strong>T-42</strong>.</p>
+    </header>
+    <article class="handoff">
+      <h2>Night clerk’s handoff</h2>
+      <p>Wren took custody of the paperwork. I copied the seal from their routing cover before the receivers closed their books.</p>
+      <p><span class="caption">Routing cover</span><code>RDU{m0l@ss3s_41}</code></p>
+    </article>
+    <section aria-labelledby="records">
+      <h2 id="records">Case records</h2>
+      <details>
+        <summary>Delivery receipts</summary>
+        <div class="inset">
+          <p>Match the transfer on the request to a completed delivery. The copied marks below were entered before reconciliation.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Delivery receipts table">
+            <table>
+              <thead><tr><th scope="col">Receipt</th><th scope="col">Transfer</th><th scope="col">Receiver</th><th scope="col">Delivery</th><th scope="col">Copied mark</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">R-27</th><td>T-42</td><td>Wren</td><td>Denied</td><td><code>RDU{M0l4ss3s_A1}</code></td></tr>
+                <tr><th scope="row">R-29</th><td>T-41</td><td>Wren</td><td>Complete</td><td><code>RDU{m0L@$53s_4i}</code></td></tr>
+                <tr><th scope="row">R-31</th><td>T-42</td><td>Finch</td><td>Complete</td><td>See counterseal register</td></tr>
+                <tr><th scope="row">R-38</th><td>T-24</td><td>Finch</td><td>Complete</td><td><code>RDU{M0L45535_41}</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <details>
+        <summary>Counterseal register</summary>
+        <div class="inset">
+          <p><strong>16:10 · Finch</strong> &nbsp; Birch stamp assigned to the molasses release. Impression on file: <code>RDU{m0l4$S3s_a1}</code>.</p>
+          <p><strong>16:35 · Signed correction</strong> &nbsp; Finch returned the split Birch die. Ash witnessed the replacement. Use the <strong>Alder</strong> die on Finch’s final molasses receipt. Wren retains Elm.</p>
+        </div>
+      </details>
+    </section>
+    <section class="release" aria-labelledby="recover">
+      <h2 id="recover">Read the release seal</h2>
+      <form id="desk">
+        <label>Receipt<select name="receipt" required>
+          <option value="">Select receipt</option><option>R-27</option><option>R-29</option><option>R-31</option><option>R-38</option>
+        </select></label>
+        <label>Counterseal<select name="stamp" required>
+          <option value="">Select die</option><option>Alder</option><option>Ash</option><option>Birch</option><option>Elm</option>
+        </select></label>
+        <button type="submit">Read seal</button>
+      </form>
+      <noscript>Enable JavaScript to read the selected seal.</noscript>
+      <div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>
+  </main>
+</body>
+</html>
