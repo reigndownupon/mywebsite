@@ -7,3 +7,4 @@ img{width:100%;height:auto;border-radius:4px}h2{font-size:1.15rem;margin-top:1.8
 #release-form label{flex-basis:100%}
 #phrase{font:inherit;box-sizing:border-box;width:min(100%,23rem);padding:.5rem}
 #release-result code{user-select:all}
+.ai{border:2px dashed #8a3b12;padding:.6rem 1rem;background:#fff}.sign{max-width:30rem}
