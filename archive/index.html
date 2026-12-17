@@ -2,16 +2,25 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>The Archive</title><link rel="stylesheet" href="style.css"></head><body><main><h1>The Archive</h1>
 <p>Something was taken from the archive last night. Find the true release flag.</p>
-<p>It looks like <code>RDU{word_word_word_word}</code>, all lowercase.</p>
-<p class="notice"><b>Notice.</b> Release flag: <code>RDU{garlic_tulip_fabric_ivory}</code>. Checked by the desk.</p>
+<p>The recordings hold four words. Use them at the release desk to open a slip, then report the mark exactly as printed.</p>
+<p class="notice"><b>Desk notice.</b> The desk copy was transcribed before the cameras were reconciled.</p>
 <h2>Staff pinboard</h2><img src="pinboard.png" alt="A signed staff correction identifies the reliable camera. Ask your host for a description if you cannot inspect the pinboard.">
 <h2>Cameras</h2>
 <details><summary>Cam 1</summary><img src="cam1.gif" alt="Camera 1" loading="lazy"></details>
 <details><summary>Cam 2 (moving pattern, skip it if motion makes you unwell)</summary><img src="cam2.gif" alt="Camera 2" loading="lazy"></details>
 <details><summary>Cam 3 (moving pattern, skip it if motion makes you unwell)</summary><img src="cam3.gif" alt="Camera 3" loading="lazy"></details>
+<section aria-labelledby="release-heading"><h2 id="release-heading">Release desk</h2>
+<p>Enter the four words from the recording in order to open its release slip. Separate them with spaces.</p>
+<form id="release-form" data-records='[["Y5gX3vpzo7yetCLy","u+KQ0uUAv5kLwtIoGVABb5ZmGBF/POB1J8EGGvLNILs="],["CuuWsSdqxYMR4Lx+","UFzQb6YrqIbpPUeYZAqQur73QLD0Z2G+npx8YM+YnHw="]]'>
+<label for="phrase">Four recording words</label>
+<input id="phrase" name="phrase" type="text" maxlength="96" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<button type="submit">Open slip</button></form>
+<p id="release-result" role="status" aria-live="polite"></p>
+<noscript>Ask the organizer to verify your four words if JavaScript is unavailable.</noscript></section>
+<script defer src="release.js"></script>
 <h2>Break room</h2><p><a href="night-shift.html">Night Shift</a>, the staff arcade cabinet. Three floors, one release.</p>
-<h2>Rules</h2><ul><li>Some flags here are forged. If you can copy and paste it, doubt it.</li>
-<li>Nothing here needs a download, and no page will ask you to run anything.</li>
+<h2>Rules</h2><ul><li>Some records are forged. Check which recording your slip came from.</li>
+<li>Everything you need is in the browser.</li>
 <li>If you cannot use the pinboard or the moving footage, ask the person who sent you the challenge for the witness transcript.</li></ul>
 <details><summary>Desk paperwork</summary><p><a href="passwords.txt">Release desk export</a></p></details>
 </main></body></html>

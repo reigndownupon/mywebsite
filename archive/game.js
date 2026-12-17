@@ -15,7 +15,7 @@ for (const button of document.querySelectorAll("button")) button.addEventListene
   x += a; y += b; steps += 1;
   if (exits[floor][0] === x && exits[floor][1] === y) {
     if (floor === 3) {
-      draw("End of shift. The cabinet dispenses its souvenir: RDU{garlic_tulip_fabric_ivory}.");
+      draw("End of shift. Cabinet receipt: the training reel was copied to Camera 1. Present its four words at the desk.");
       for (const control of document.querySelectorAll("button")) control.disabled = true;
       return;
     }
