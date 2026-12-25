@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Night Mail · The Archive</title>
+<link rel="stylesheet" href="mail.css">
+</head><body>
+<header><div class="wrap mast"><span class="wordmark"><svg width="29" height="24" viewBox="0 0 32 25" aria-hidden="true"><path d="M2 4h28v18H2zM2 5l14 11L30 5" stroke="currentColor" stroke-width="2.4" fill="none"/></svg> THE ARCHIVE</span><span class="series">MUNICIPAL POST &nbsp; / &nbsp; NIGHT SHIFT</span>
+<button id="ticketButton" class="ticket" aria-label="Change shift number">Shift <b id="ticketLabel"></b> <span>✎</span></button></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="over">STAFF ARCADE &nbsp; / &nbsp; 03 CABINETS</div>
+<h1>Night Mail<span>.</span></h1>
+<p>One parcel left the archive after hours. Find its release flag.</p></div>
+<svg class="stamp" viewBox="0 0 250 138" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="165" cy="69" r="64"/><circle cx="165" cy="69" r="58"/><path d="M113 49h104M113 89h104"/><path d="M3 49q21 -12 42 0t42 0t42 0M3 62q21 -12 42 0t42 0t42 0M3 75q21 -12 42 0t42 0t42 0M3 88q21 -12 42 0t42 0t42 0"/></g>
+<g text-anchor="middle" font-family="monospace" font-weight="bold" fill="currentColor"><text x="165" y="38" font-size="14" letter-spacing="2">TRANSIT</text><text x="171" y="78" font-size="26">16:10</text><text x="165" y="111" font-size="13" letter-spacing="2">RECORDS</text></g></svg>
+</section>
+<section class="route" id="footage">
+<div class="row"><div><h2>Check the recordings</h2>
+<p>Choose a camera and note its four words in order. Win on the cabinet assigned to that camera. Give the host your receipt and words for release.</p></div>
+<button class="action" id="openReels">View cameras <span>→</span></button></div>
+</section>
+<section class="shelf"><div class="row"><h2>Choose a cabinet</h2><span class="muted">Keyboard &amp; touch &nbsp;·&nbsp; Free play</span></div>
+<div class="cabs" id="cabs"></div>
+</section>
+<div class="bottom">
+<details class="register"><summary>Shift register · 16:10</summary><p>Recorded at dispatch &nbsp;<code>RDU{A1_MOLA5$eS}</code></p></details>
+<details class="register"><summary>Playing with a host</summary><p>Use the shift number in the top corner unless the host gives you another. Keep this page open until you’ve handed over your receipt. For a still transcript or assistance, ask the host.</p></details>
+</div>
+<footer>RECORDS DIVISION <span>KEEP YOUR RECEIPT</span></footer>
+</main>
+<dialog id="ticketModal"><div class="row"><h2>Shift number</h2><button class="x" data-close aria-label="Close shift number">×</button></div>
+<p>Enter the four digits your host gave you. Changing shift clears your current receipts.</p>
+<label>Shift <input type="text" id="ticketField" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+<p id="ticketError" role="alert"></p><button class="action" id="applyTicket">Set shift</button></dialog>
+<dialog id="reelsModal"><div class="row"><h2>Camera recordings</h2><button class="x" data-close aria-label="Close recordings">×</button></div>
+<p>Each reel loops through four numbered words. Moving patterns can be uncomfortable. Ask your host for a still version if needed.</p>
+<details class="reel" data-title="Camera 1" data-src="cam1.gif?v=1FB26D7A">
+<summary>Camera 01 · 24 seconds</summary><div class="window"></div>
+<div class="bar"><button type="button">Replay from start</button><button type="button" class="close">Close</button></div></details><details class="reel" data-title="Camera 2" data-src="cam2.gif?v=1FB26D7A">
+<summary>Camera 02 · 24 seconds</summary><div class="window"></div>
+<div class="bar"><button type="button">Replay from start</button><button type="button" class="close">Close</button></div></details><details class="reel" data-title="Camera 3" data-src="cam3.gif?v=1FB26D7A">
+<summary>Camera 03 · 24 seconds</summary><div class="window"></div>
+<div class="bar"><button type="button">Replay from start</button><button type="button" class="close">Close</button></div></details>
+<div class="foot"><button class="action" data-close>Back to cabinets</button></div></dialog>
+<dialog id="playModal" aria-labelledby="gameName">
+<div class="row"><span id="cabName" class="over"></span><button class="x" data-close aria-label="Close cabinet">×</button></div>
+<div class="row gameHeader"><h2 id="gameName"></h2><b id="progress"></b></div>
+<div class="screen"><canvas id="playfield" width="1280" height="800" aria-label="Game screen"></canvas>
+<div id="overlay"><div id="banner"><h3 id="status">Ready?</h3><button class="action" id="start">Start game</button></div></div></div>
+<div id="playPanel">
+<div class="row util"><span id="modeWrap"><label><input id="manual" type="checkbox"> Step by step</label></span><span id="steady" hidden>Turn-based</span><button id="pause" disabled>Pause</button><button id="reset">Restart</button></div>
+<div id="controls" class="controls"></div><p id="tip" class="tip"></p>
+</div>
+<div id="prize" hidden><div class="row"><strong>Dispatch receipt</strong><button id="copy">Copy receipt</button></div>
+<textarea id="code" spellcheck="false" readonly aria-label="Dispatch receipt"></textarea>
+<p class="tip" id="copyState" aria-live="polite">Give the host this receipt and your four words.</p>
+<details><summary>Filed copy</summary><p><code id="entry"></code></p></details>
+<div class="foot"><button id="replay">Play again</button><button data-close class="action">Back to cabinets</button></div></div>
+</dialog>
+<script src="round.js"></script><script src="sort.js"></script><script src="relay.js"></script><script src="switch.js"></script>
+<script src="proof.js"></script><script src="reels.js"></script><script src="play.js"></script>
+</body></html>
